@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:linear-gradient(270deg,orange,yellow);
+        }
+
+        .maincontainer{
+            margin-top: 110px;
+           width: 400px;
+           height: 400px;
+            padding: 20px 20px ;
+            border: 3px solid black;
+            background-color: white;
+            position: relative;
+            box-shadow: 10px 10px 26px rgb(100, 99, 99);
+        }
+
+        .questions{
+            margin-top: 50px;
+            font-weight: bold;
+            
+        }
+
+        .buttonstyle{
+            display: flex;
+            gap: 50px;
+            margin-top: 180px;
+            align-items: center;
+            justify-content: center;
+        }
+
+       
+
+        .button{
+             height: 40px;
+            width: 80px;
+            background: lightblue;
+            font-weight: bold;
+            border-radius: 20px;
+            border:none;
+            transition: all ease-in-out ;
+        }
+
+        .button:hover
+        {
+          opacity: 0.8;
+            cursor: pointer;
+        }
+
+      
+        .button:active{
+            transform: scale(0.95);
+            opacity: 1;
+        }
+
+        .skipButton{
+          position: absolute;
+          bottom: 20px;
+          right: 10px;
+          border-radius: 20px;
+          background-color: blueviolet;
+          color: azure;
+
+
+        }
+
+        .resultButton{
+          position: absolute;
+          bottom: 20px;
+          right: 60px;
+          border-radius: 20px;
+          background-color: blueviolet;
+          color: azure;
+        }
+
+        .resultButton:hover,
+        .skipButton:hover
+        {
+          cursor: pointer;
+          opacity: 0.8;
+        }
+
+        .resultButton:active,
+        .skipButton:active
+        {
+          transform: scale(0.95);
+        }
+
+        .title{
+          position: fixed;
+          top: 5px;
+          left: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 250px;
+          width: 95%;
+          
+        }
+
+        .bt1{
+         
+          height: 30px;
+          width: 80px;
+          background-color: blueviolet;
+          border-radius: 20px;
+          border: none;
+          display: inline-block;
+         
+
+        }
+
+        .bt1:hover{
+          opacity: 0.8;
+          cursor: pointer;
+        }
+
+        .bt1:active{
+         transform: scale(0.95);
+        }
+        
+        .logo{
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+    </style>
+</head>
+<body>
+   <div class="title">
+        <div class="logo">
+<h1 >DataUnity</h1>
+   <img src="slazzer-preview-yc22h (1).png" width="60px">
+</div>
+   <button class="bt1">Sign in </button>
+
+
+    </div>
+    <div class="maincontainer" id="maincontainer">
+         <h1 id="questionNumber">d</h1>
+        <p class="questions" id="questions"></p>
+    <div class="buttonstyle">
+        <button class="button" id="option1Button">q</button>
+        <button class="button" id="option2Button">q</button>
+         <button class="button" id="option3Button">q</button>
+          <button class="button" id="option4Button">q</button>
+    </div>   
+    <button class="skipButton" id="skpbtn">Skip</button>
+     <button class="resultButton"  id="resultbtn"  style="display: none;" >result</button>      
+    </div>
+    <script src="questions.js"></script>
+    <script src="answers.js"></script>
+    <script>
+
+ getQuestions();
+
+function getQuestions() {
+    return JSON.parse(localStorage.getItem("questions")) || [];
+}
+
+     
+        let currentIndex = 0;
+         const questiontitle  = document.getElementById('questionNumber');
+        const trueButton = document.getElementById("trueButton");
+        const questionBox = document.getElementById("questions");
+        const skipButton = document.getElementById("skpbtn");
+        const resultBox = document.getElementById('maincontainer');
+       const option1Button = document.getElementById("option1Button");
+       const option2Button = document.getElementById("option2Button");  
+        const option3Button = document.getElementById("option3Button");
+         const option4Button = document.getElementById("option4Button");
+        
+
+
+
+
+       function showQuestion(index) {
+      if (index < questions.length) {
+        questiontitle.textContent = questions[index].questionNumber;
+        questionBox.textContent =questions[index].question;
+        option1Button.textContent = questions[index].options.option1;
+        option2Button.textContent = questions[index].options.option2; 
+        option3Button.textContent = questions[index].options.option3;
+        option4Button.textContent = questions[index].options.option4;
+      } else {
+         questiontitle.textContent ="Finish";
+        questionBox.textContent = "No more questions! You can  press the result button to check your answers";
+       option1Button.disabled = true;
+       option2Button.disabled = true; 
+        option3Button.disabled = true;
+         option4Button.disabled = true;
+        skipButton.disabled = true;
+
+        
+        
+        // disable button
+      }
+    }
+
+    
+   
+      function nextquestion()  {
+      currentIndex++;
+      showQuestion(currentIndex);
+    };
+
+    showQuestion(currentIndex);
+
+
+
+   
+
+
+     option1Button.addEventListener('click', () => {
+  
+  nextquestion();
+  answers.push({ answer: "A"});
+  check();
+  saveAnswer();
+});
+
+option2Button.addEventListener('click', () => {
+  nextquestion();
+  answers.push({ answer: "B"});
+  check();
+  saveAnswer();
+});
+
+option3Button.addEventListener('click', () => {
+  nextquestion();
+  answers.push({ answer: "C"});
+  check();
+  saveAnswer();
+});
+
+option4Button.addEventListener('click', () => {
+  nextquestion();
+  answers.push({ answer: "D"});
+  check();
+  saveAnswer();
+});
+
+skipButton.addEventListener('click', () => {
+  nextquestion();
+  answers.push({ answer: "skipped" });
+  check();
+  saveAnswer();
+});
+
+   const totalQuestions = questions.length;
+      const resultbtn = document.getElementById("resultbtn");
+        function check(){
+          if(answers.length=== questions.length){
+            
+            resultbtn.style.display="" ;
+              option1Button.disabled = true;
+              option2Button.disabled = true;
+              option3Button.disabled = true;
+              option4Button.disabled = true;
+        skipButton.disabled = true;
+
+          }  else if (answers.length >  questions.length) {
+                  answers = answers.slice(-totalQuestions);
+              }
+        }
+
+        resultbtn.addEventListener("click",()=>{
+          window.location.href = 'showResult.html'
+        })
+             
+       function saveAnswer() {
+       
+           localStorage.setItem("answers", JSON.stringify(answers));
+       }
+       
+       
+             clearAnswers();
+       function clearAnswers() {
+           answers = [];
+           localStorage.setItem("answers", JSON.stringify(answers));
+       }
+      
+        </script>
+</body>
+</html>

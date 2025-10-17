@@ -1,0 +1,1 @@
+let questions = JSON.parse(localStorage.getItem("questions")) || [];

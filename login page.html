@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+  <head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> login page </title>
+      <style>
+       body {
+         display:flex;
+         justify-content:center;
+         align-items:center;
+         padding-top:80px;
+         background:lightgray;
+         
+       }
+    
+    .login-text {
+      border: 2px solid black;
+      padding: 40px 40px;
+      display:grid;
+      gap:10px;
+      width:200px;
+      background:linear-gradient(250deg,
+    orange,yellow);
+    }
+    .loginText{
+      font-family: 'Courier New', Courier, monospace;
+      font-size :50px;
+      font-weight: bold;
+      padding:0;
+      margin-top:0;
+      align-items:center;
+      justify-content:center;
+      display:flex;
+      color:rgb(19, 16, 1);
+      text-shadow:0 0 5px yellowgreen,
+    0 0 10px red,
+    0 0 20px orangered,
+    0 0 40px violet;
+    }
+    
+    
+    .NameInput,
+    .emailInput,
+    .passwordInput
+    {
+      border-radius:5px;
+      border: 1px solid darkgreen;
+      
+      
+    }
+  
+  .buttonStyle{
+    background:blue;
+    border-radius:9px;
+    color :white;
+    border:none;
+  }
+    
+  .checkbox{
+    display:flex;
+    margin:0px;
+   
+  }
+  
+  .login-inputs{
+    display:grid;
+    gap:10px;
+    
+  }
+  
+  .NameInput:hover,
+  .emailInput:hover,
+  .passwordInput:hover 
+  {
+    transform: scale(1.2);
+    outline:none;
+  }
+  
+  .buttonStyle:active{
+    transform:scale(0.95);
+    opacity:0.8;
+    
+    
+  }
+  
+  
+ 
+      </style>
+   </head>
+   <body>
+     <div class='login-text'>
+       <p class='loginText'>Login</p>
+       <div class='login-inputs'>    
+       <input type='text' placeholder='Name' class='NameInput' id="nameInput"> 
+       
+        <input type='email' placeholder='Email' class='emailInput'
+        id="emailInput"
+        > 
+        
+        <input type='password'     placeholder='password' class='passwordInput'
+        id='passwordValue'
+        ><br>
+        </div>
+        
+        <div class='checkbox'>
+        <p>remember me </p>
+        <input type='checkbox'  id='checkInput'><br>
+        
+        </div>
+        
+        <button class='buttonStyle' id='buttonFunction'> Login </button>
+        
+       
+     </div>
+     
+     
+     <script>      
+     
+     window.addEventListener("DOMContentLoaded", () => {
+       
+      const saveRemember =localStorage.getItem("checkInput");
+      
+      if(saveRemember=="true"){ 
+    const savedName = localStorage.getItem("name");
+    const savedEmail = localStorage.getItem("email");
+    const savedPassword = localStorage.getItem("password");
+
+    if (savedName) document.getElementById("nameInput").value = savedName;
+    if (savedEmail) document.getElementById("emailInput").value = savedEmail;
+    if (savedPassword) document.getElementById("passwordValue").value = savedPassword;
+  
+  document.getElementById("checkInput").checked = true;
+  
+     }});
+     
+        document.getElementById("buttonFunction")
+       .addEventListener("click",() =>{
+         
+         const nameVal=
+ document.getElementById("nameInput")
+      .value;
+      const emailVal =   document.getElementById("emailInput")
+      .value;
+      const passwordVal= document.getElementById("passwordValue").value;         
+      const checkInput =document.getElementById("checkInput").checked;
+    
+      
+      if(nameVal=='' || emailVal=='' || passwordVal == '' )
+       {
+       if(nameVal=='' && emailVal=='' && passwordVal == '' ){
+         alert('plz enter your info')
+       }else if(nameVal=='' && emailVal==''){
+       alert('plz enter your name and email')
+       } else if(nameVal=='' && passwordVal == ''){
+         alert('plz enter your name and password')
+       } else if(emailVal=='' && passwordVal == '' ) {
+       alert('plz enter your email and password')
+       }   else  if(nameVal==''){
+          alert('You must enter your name')
+        } else if(emailVal==''){
+          alert('You must enter your email') 
+        } else if(passwordVal==''){
+          alert('You must enter your password')
+        }
+      } else {
+               alert(`Let me confirm. Your name is ${nameVal} and you email is ${emailVal} and Password you choose is ${passwordVal}`);     
+               alert('we have two page so you need to choose what page you want to go to');
+         if(checkInput){
+           localStorage.setItem("name", nameVal);
+        localStorage.setItem("email", emailVal);
+        localStorage.setItem("password", passwordVal);
+        localStorage.setItem("checkInput",true);
+         } else {
+           
+           localStorage.removeItem("name");
+        localStorage.removeItem("email");
+        localStorage.removeItem("password");
+        localStorage.setItem("checkInput",false);
+         }
+           
+         
+
+         
+         window.location.href = "pageChose.html";
+   
+               
+                 }});
+    
+    
+   
+     </script>
+     
+   </body>
+   </html>

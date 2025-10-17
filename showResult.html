@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+ body{
+            display: flex;
+            align-items: centers;
+            justify-content: space-evenly;
+            gap: 10px;
+            padding-top: 100px;
+            background:linear-gradient(90deg,yellow,orange);
+        }
+
+        .answerbox{
+            padding:10px 10px;
+            border: 2px solid black;
+            display:flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 5px 5px 25px darkgreen;
+
+        }
+
+        .answerThatchoose{
+            background:white;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 30px;
+            border: 2px solid black;
+            margin-top: 10px;
+        }
+
+
+
+      
+
+
+        .textstyle{
+            font-weight:bolder;
+            font-size: 15px;
+        }
+
+        .rightAnswerbox{
+            padding:10px 10px;
+            border: 2px solid black;
+            display:flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 5px 5px 25px darkgreen;
+            
+        }
+
+        .correctAnswersBox{
+           padding:10px 10px;
+            border: 2px solid black;
+            display:flex;
+            
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 5px 5px 25px darkgreen;
+        }
+
+
+        .answerThatcorrect{
+            background:white;
+            display: flex;
+            height: 150px;
+            border: 2px solid black;
+            justify-content: center;
+            align-items: center;
+            border-radius: 35px;
+            margin-top: 10px;
+
+
+
+        }
+
+        .textstyle2{
+            font-weight: bold;
+            font-size: 40px;
+        }
+
+       .bt2{
+        margin-top: 20px;
+        height: 40px;
+        width: 100px;
+        border-radius: 20px;
+        background-color: blueviolet;
+        color: azure;
+        border:none;
+        transition: all ease-in-out ;
+       
+       
+       }
+
+       .bt2:hover{
+        opacity: 0.8;
+        cursor: pointer;
+       }
+
+       .bt2:active{
+        transform: scale(0.95);
+        opacity: 1;
+       }
+
+  .title{
+          position: fixed;
+          top: 5px;
+          left: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 250px;
+          width: 95%;
+          
+        }
+
+        .bt1{
+         
+          height: 30px;
+          width: 80px;
+          background-color: blueviolet;
+          border-radius: 20px;
+          border: none;
+          display: inline-block;
+         
+
+        }
+
+        .bt1:hover{
+          opacity: 0.8;
+          cursor: pointer;
+        }
+
+        .bt1:active{
+         transform: scale(0.95);
+        }
+        
+        .logo{
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+      
+    </style>
+</head>
+<body>
+    <div class="title">
+        <div class="logo" >
+<h1 >DataUnity</h1>
+   <img src="slazzer-preview-yc22h (1).png" width="60px">
+</div>
+   <button class="bt1">Sign in </button>
+
+
+    </div>
+    <div class="answerbox">
+        <h1>Your Answers</h1>
+         <div class="answerResult" id="answeredResult">
+     
+       
+
+
+         </div>
+    </div>
+
+       <div class="rightAnswerbox">
+          <h1>Right Answers</h1>  
+
+        <div class="rightAnswer" id="rightBoxId">
+          
+            <div class="answerThatchoose">
+                <p class="textstyle">j</p>
+           </div>
+
+        </div>
+
+       </div>
+
+        <div class="correctAnswersBox">
+          <h1>Questions that you correct</h1>  
+
+        <div class="correctAnswer" id="correctBoxId">
+          
+            <div class="answerThatchoose">
+                <p  id="cid"class="textstyle"></p>
+           </div>
+
+        </div>
+
+    
+        <button class="bt2" id="btId2">Return</button>
+       </div> 
+       
+       <script src="questions.js"></script>
+       <script src="answers.js"></script>
+       <script >
+
+ getQuestions();
+
+function getQuestions() {
+    return JSON.parse(localStorage.getItem("questions")) || [];
+}
+
+
+        getAnswers();
+
+function getAnswers() {
+    return JSON.parse(localStorage.getItem("answers")) || [];
+}
+          
+            const yAnswers = document.getElementById('answeredResult');
+            const rAnswers = document.getElementById('rightBoxId');
+            const cAnswers = document.getElementById('correctBoxId');
+            const bt2 = document.getElementById('btId2');
+
+
+            const result =[];
+            const compareAns =[];
+
+            function answerGrid(){
+                let producthtml = '';
+                answers.forEach(element => {
+                    producthtml  += `  <div class="answerThatchoose">
+                <p class="textstyle">${element.answer}</p>
+           </div>
+`;
+           compareAns.push({ans:element.answer});
+           
+               });
+                yAnswers.innerHTML=producthtml;
+
+            }
+           answerGrid();
+
+
+         
+            function rightAnswerGrid(){
+                let producthtml2 = '';
+                questions.forEach(element => {
+                    producthtml2  += `  <div class="answerThatchoose">
+                <p class="textstyle">${element.rightAnswer}</p>
+           </div>
+`;
+             result.push({
+                ans:`${element.rightAnswer}`,
+                questionId:element.questionNumber
+             });
+          
+
+             
+               });
+                rAnswers.innerHTML=producthtml2;
+
+            }
+           rightAnswerGrid();
+
+
+            console.log(result);
+            console.log(compareAns);
+
+            const answerThatcorect =[];
+          
+            for (let i=0;i<compareAns.length;i++){
+                if(compareAns[i].ans=== result[i].ans){
+              
+                  answerThatcorect.push(result[i].questionId);
+                
+
+                } 
+            }
+            questionThatCorrect();
+        
+             function questionThatCorrect(){
+                let producthtml3 = '';
+                answerThatcorect.forEach(element => {
+                    producthtml3  += `  <div class="answerThatchoose">
+                <p class="textstyle">${element}</p>
+           </div>
+`;
+          
+           
+               });
+                cAnswers.innerHTML=producthtml3;
+
+            }
+            questionThatCorrect();
+
+
+
+
+            bt2.addEventListener('click',() => {
+                window.location.href="mainInterface.html";
+                clearAnswers();
+               
+            });
+
+
+
+
+  
+       function clearAnswers() {
+           questions = [];
+           localStorage.setItem("questions", JSON.stringify(questions));
+         
+       }
+</script>
+
+</body>
+</html>

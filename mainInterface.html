@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qurio</title>
+    <style>
+
+        body{
+            margin: 0;
+            padding-top: 80px;
+            height: 1400px;
+            position: relative;
+        }
+
+
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            gap: 100px;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background-color: white;
+            z-index: 1;
+        }
+
+        .leftSideNavbar{
+            display: flex;
+            align-items: center;
+            margin-top: 0;
+            gap: 10px;
+
+        }
+
+        .menu{
+            margin-top: 7px;
+            margin-left: 10px;
+        }
+
+        .singInButton{
+            margin-right: 45px;
+            background-color: orange;
+            border: none;
+            padding:5px;
+            width: 70px;
+            border-radius: 10px;
+        }
+
+
+        .singInButton:hover{
+            cursor: pointer;
+            opacity: 0.8;
+
+
+        }
+
+        .singInButton:active{
+            transform: scale(0.95);
+        }
+
+        .logo{
+           margin-left: 0;
+           margin-right: 20px;
+           
+        }
+
+        .titleLogo{
+            margin-left: 20px;
+            margin-right: 0;
+
+        }
+
+        .textBox{
+            margin-top: 50px;
+            background: rgb(233, 231, 231);
+            height: 60px;
+            display: flex;
+            border: 2px solid black;
+            align-items: center;
+            justify-content: center;
+            margin: 20px;
+        }
+
+        .textstyle{
+         padding: 0 5px;
+         font-weight: bold;
+        }
+
+        .questionSelector{
+            display: flex;
+            margin-top: 100px;
+            gap:50px;
+            margin-left: 20px;
+            position: relative;
+        }
+
+        .questionSelector p {
+            font-weight: bold;
+            font-size: 18px;
+            position: relative;
+          
+        }
+
+        .underline{
+         
+            background-color: orange;
+            
+            height: 5px;
+            width: 98px;
+            
+           
+        }    
+
+        .underline2{
+           
+            background-color: orange;
+          
+            height: 5px;
+            width: 115px;
+        
+           
+        }
+
+        .newtitleBox{
+            
+            display: flex;
+            align-items: center;
+            gap: 5px;
+
+        }
+
+        .newtitle{
+            background: orange;
+            height: 40px;
+            margin-left: 10px;
+            width: 8px;
+        }
+
+
+
+     .chevron {
+  width: 30px;
+  height: 30px;
+  background: rgb(253, 165, 0);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.parent {
+display: grid;
+grid-template-columns: repeat(8, 1fr);
+grid-template-rows: repeat(8, 1fr);
+grid-column-gap: 0px;
+grid-row-gap: 0px;
+margin-left: 20px;
+box-shadow: 1px 1px 5px black;
+border-radius:10px ;
+width: 600px;
+height: 150px;
+margin-bottom: 30px;
+position: relative;
+}
+
+.parent:hover{
+    cursor: pointer;
+    box-shadow: 5px 5px 15px black;
+    transform: scale(1.02);
+    transition: all ease-in-out 0.3s;
+}
+
+.parent:active{
+    transform: scale(0.98);
+    transition: all ease-in-out 0.1s;
+}
+
+.div1 { grid-area: 2 / 1 / 7 / 3; 
+    padding-bottom: 20px;
+        
+}
+.div2 { grid-area: 2 / 3 / 5 / 7;
+        margin-left: 60px;
+        
+
+}
+.div3 { grid-area: 5 / 3 / 7 / 5;
+        margin-left: 60px;
+}
+.div4 { grid-area: 5 / 5 / 7 / 7; }
+
+
+ .questionimg{
+    width: 200px;
+    border-radius: 10px;
+    margin-left:5px ;
+    margin-bottom: 8px;
+    overflow: hidden;
+    
+
+ }
+
+   .questionBox{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+   }
+ 
+   .quizzchange{
+    margin: 0;
+    padding: 0;
+
+    
+   }
+
+   .bt3{
+        position: absolute;
+        top: 320px;
+        right: 10px;
+        display: inline-block;
+        background-color:orange;
+        color: azure;
+        height: 30px;
+        width: 70px;
+
+        border-radius: 20px;
+        border: none;
+        color: black;
+       display: none;
+    }
+
+    .bt3:hover{
+        opacity: 0.9;
+        color: black;
+         cursor: pointer;
+    }
+
+    .bt3:active{
+        transform: scale(0.95);
+    }
+
+    .footer{
+        margin-top: 0;
+        height: 400px;
+        background-color: orange;
+        display: flex;
+        align-items: center;
+        border-top: 4px solid black;
+        justify-content: flex-start;
+        flex-direction: column;
+       margin-top: 600px;
+        
+    }
+
+    .footer-content{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: black;
+    }
+
+     li:hover{
+        text-decoration: underline;
+    
+    }
+
+    .answeredquestionbox{
+        position: relative;}
+        .answerquestionamount{
+            position: absolute;
+            top: 1px;
+            right: -25px;
+            background-color: orange;
+            color: rgb(2, 2, 2);
+            width: 20px;
+            height: 20px;
+            border-radius: 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+   
+
+        .resultBox{
+            padding:10px 10px;
+            border: 2px solid black;
+            display:flex;
+            flex-direction: column;
+        }
+
+        .selectQuestiontype{
+           
+            position: absolute;
+            top: 260px;
+            right: 10px;
+            height: 30px;
+            width: 120px;
+            border-radius: 10px;
+            border: 2px solid black;
+            background-color: orange;
+        }
+
+        .selectQuestiontype:hover{
+            cursor: pointer;
+            opacity: 0.9;
+           
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="leftSideNavbar">
+        <div>
+            <img src="hamburger-menu.svg" alt="menu" width="40" class="menu">
+        </div>
+        <div>
+            <h1 class="titleLogo">DataUnity</h1>
+        </div>
+        <div class="logo">
+            <img src="Untitled design.svg.png" width="50"  class="logoimage" >
+        </div>
+    </div>
+     <div>
+            <button class="singInButton" onclick="window.location.href='login page.html'">Sign in</button>
+        </div>
+       
+</div>
+ <div class="textBox">
+            <p class="textstyle">Pick a quiz, answer the questions, and see how high you can score – Are you ready to put your knowledge to the test? Let’s get started
+</p>
+
+        </div>
+        <div class="questionSelector">
+                <div>
+                    <p id="newquiezzes" class="quizzchange">New Quizzes</p> 
+                    <div class="underline" id="underlineId"></div>
+                </div>
+
+                 <div class="answeredquestionbox">
+                    <p id="resentquizzes" class="quizzchange">Resent Quizzes</p>
+                    <div class="underline2" id="underlineId2"></div>
+                    <div class="answerquestionamount" id="answerquestionamount">0</div>
+                </div>
+        </div>
+
+        <select class="selectQuestiontype" id="selecttypeData">
+            <option>All Questions</option>
+            <option>True/False</option>
+            <option>Choose</option>
+            <option>Fill in blank<option>
+        </select>
+        
+        <hr style="border:1px solid black;">
+
+   <button class="bt3" id="btId3" onclick="
+       localStorage.clear();
+       location.reload();
+       alert('All answered quizzes have been reset.');
+       
+       ">Reset</button>
+
+
+        <div class="newtitleBox">
+            <div class="newtitle"></div>
+            <h3 id="qtitle">New Featured Quizzes</h3>
+            <div class="chevron"></div>
+        </div>
+        <div class="questionBox" id="questionBoxId">
+            
+  
+
+
+
+            </div>
+
+
+        </div>
+       
+        <footer class="footer">
+            <p style="text-align: center; font-weight: bold;">&copy; 2025 DataUnity. All rights reserved.</p>
+            <div class="footer-content" >   
+            <ul class="footer-links" style="display: flex; gap: 20px; padding: 0; margin-left: 20px;">
+                <li style="list-style: none; margin-left: 20px; font-weight: bold;">About Us</li>
+                <li style="list-style: none; margin-left: 20px; font-weight: bold;">Contact</li>
+                <li style="list-style: none; margin-left: 20px; font-weight: bold;">Privacy Policy</li>
+                <li style="list-style: none; margin-left: 20px; font-weight: bold;">Terms of Service</li>
+            </ul>
+        </div>
+        <h3> Developer word</h3>
+        <p style="font-size: 20px; font-style: italic; margin: 10px 10px;">This project is do for my study so it not perfect and may have some problem. 
+            If you have any sugestion or question please contact me on my email:ssig205205@gmail.com.
+            Any way i want to shout out for Bhone Myat Paing he make this project design.
+            Thank you for using my project.
+        </p>
+        </footer>
+
+
+        <script src="qestiontype.js"></script>
+        <script src="questions.js"></script>
+        <script src="savequestion.js"></script>
+    <script>
+        const underline1 = document.getElementById('newquiezzes');
+        const underline2 = document.getElementById('resentquizzes');
+        const underlineSyle = document.getElementById('underlineId');
+        const underlineSyle2 = document.getElementById('underlineId2');
+        const questionBox = document.getElementById('questionBoxId');
+        const qtitle = document.getElementById('qtitle');
+        const pressQuestion = document.getElementById('pressQuestion');
+        const bt3 = document.getElementById('btId3');
+        const footer =document.querySelector(".footer").style;
+        const answerquestionamount = document.getElementById('answerquestionamount');
+        const selecttypeData = document.getElementById('selecttypeData');
+       ;
+       
+       
+
+        
+       
+        let newanswer = true;
+
+
+
+
+        underlineSyle2.style.display="none";
+        underline1.addEventListener("click",() => {
+            
+            underlineSyle.style.display="";
+            underlineSyle2.style.display="none"
+           renderQuestions();
+           qtitle.innerText="New Featured Quizzes";
+             bt3.style.display="none"; 
+        });
+
+        
+        underline2.addEventListener("click",() => {
+            
+                underlineSyle2.style.display="";
+                underlineSyle.style.display="none";
+                questionBox.innerHTML="";
+                recentQuestion();
+                qtitle.innerText="Answered Quizzes";
+                bt3.style.display="block";
+                
+        });
+
+       
+        function renderQuestions() {
+            let questionHtml ="";
+           questionType.forEach((element, index) => {
+            questionHtml +=`
+                            <div class="parent" id="pressQuestion" data-type="${element.qestiontype}" onclick="
+                          addquestions(${index});
+                        
+                          
+                          ">
+                    <div class="div1">
+                        <img class="questionimg" alt="questionimg" src=${element.questionimage}>
+                    
+                    </div>
+                    <div class="div2">
+                        <h3>${element.questionName}</h3>
+                    </div>
+                    <div class="div3" id="div3">
+                     ${element.qestiontype}
+                    </div>
+                    <div class="div4"> ${element.questionamount} questions </div>
+                    </div>`;
+            
+           });
+                questionBox.innerHTML =questionHtml;    
+        }
+             if(newanswer===true){
+                renderQuestions();
+             }
+
+         const array =JSON.parse(localStorage.getItem("answeredQuizzes")) || [];
+         let duplicate = false;
+  
+             function addquestions(index) {
+              
+        const quiz = questionType[index];
+        
+      
+ 
+
+    questions.push(quiz.question1, quiz.question2, quiz.question3, quiz.question4,quiz.question5);
+        console.log(questions);
+ 
+    
+    
+ 
+
+
+   
+    const alreadyAnswered = array.some(q => q.questionName === quiz.questionName);
+        if (alreadyAnswered) {
+            alert("You have already answered this quiz.");
+       
+            questions =[];
+          
+            return;
+        }  
+        savequestions();
+    console.log("Adding questions for quiz:", quiz.question1);
+               
+      
+       array.push(quiz);
+        localStorage.setItem("answeredQuizzes", JSON.stringify(array));
+    
+
+        let page = quiz.qestiontype;
+        if(page === "True/False"){
+            page = 'mainquestion.html';
+        } else if (page === "Choose") {
+            page = 'mainquestion2.html';
+        } else if (page === "Fill in blank") {
+            page = 'mainquestion3.html';// Default to mainquestion.html if type is unrecognized
+        }
+
+
+    
+        setInterval(() => {
+         window.location.href = page;
+     }, 500)
+       
+ ;
+}
+
+
+
+    function recentQuestion(){
+        let resentHtml ="";
+        array.forEach((element,index) => {
+            resentHtml +=`
+                            <div class="parent" id="pressQuestion" data-type="${element.qestiontype}">
+                    <div class="div1">
+                        <img class="questionimg" alt="questionimg" src=${element.questionimage}>
+                    
+                    </div>
+                    <div class="div2">
+                        <h3>${element.questionName}</h3>
+                    </div>
+                    <div class="div3" id="div3" >
+                       ${element.qestiontype}
+                    </div>
+                    <div class="div4"> ${element.questionamount} questions </div>
+                    
+                    </div>
+                   
+                    
+                    `;
+            
+           });
+                questionBox.innerHTML =resentHtml;    
+    }
+    
+    answerquestionamount.innerText = array.length;
+       function savequestions() {
+       
+           localStorage.setItem("questions", JSON.stringify(questions));
+          
+       };
+
+ 
+   
+selecttypeData.addEventListener('change', () => {
+    const selectedType = selecttypeData.value;
+   
+const quizElements = document.querySelectorAll('.parent');
+    quizElements.forEach((el) => {
+       const type = el.getAttribute('data-type');
+       
+        if (selectedType === "All Questions" || selectedType === type) {
+            el.style.display = '';
+        } else {
+            el.style.display = 'none';
+        }
+    });
+});
+
+
+
+
+
+      </script>
+</body>
+</html>
